@@ -76,8 +76,8 @@ public class WebController {
 			return false;
 		// Issue - SQL Injection
 		try {
-			String query = "SELECT * FROM users WHERE USERNAME=\"" + username + "\" AND PASSWORD=\"" + password + "\"";
-			Map<String, Object> result = jdbcTemplate.queryForMap(query);
+			String query = "SELECT * FROM users WHERE USERNAME=? AND PASSWORD=?";
+			Map<String, Object> result = jdbcTemplate.queryForMap(query, new Object[] { username, password });
 			if (result.containsKey("username"))
 				return true;
 			else
